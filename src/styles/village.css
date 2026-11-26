@@ -1,0 +1,571 @@
+/* ═════════════════════════ Le décor ═════════════════════════
+ * Maquette en papier découpé : ciel imprimé en aplats, plans superposés
+ * (montagnes, hameau, forêt, congères) qui se décalent légèrement avec le
+ * pointeur, et neige qui tombe. Les plans ne bougent que par transform,
+ * les humeurs ne font varier que l'opacité de deux calques.
+ */
+
+.village {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Ciel du soir en dégradé continu ; le grain évite les bandes visibles */
+  background:
+    var(--tex-grain),
+    linear-gradient(
+      180deg,
+      #222b47 0%,
+      #2a3455 16%,
+      #36406b 30%,
+      #4c5281 42%,
+      #6e6993 52%,
+      #9a83a0 60%,
+      #c79a9f 67%,
+      #e4b3a1 73%,
+      #efc4a4 80%
+    );
+}
+
+.village__moon {
+  position: absolute;
+  right: 13vw;
+  top: 11vh;
+  width: clamp(44px, 7vmin, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #f6ead0;
+  background-image: var(--tex-grain);
+  box-shadow:
+    0 0 0 12px rgb(246 234 208 / 0.05),
+    0 0 0 26px rgb(246 234 208 / 0.035),
+    0 0 60px rgb(246 234 208 / 0.2);
+  will-change: transform;
+}
+
+.village__layer {
+  position: absolute;
+  left: -48px;
+  right: -48px;
+  bottom: -12px;
+  will-change: transform;
+}
+.village__layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Chaque plan projette une ombre douce sur celui de derrière */
+.village__mountains {
+  height: 62vh;
+  filter: drop-shadow(0 -2px 8px rgb(18 22 44 / 0.3));
+}
+.village__hamlet {
+  height: 46vh;
+  filter: drop-shadow(0 -3px 10px rgb(18 22 44 / 0.35));
+}
+.village__forest {
+  height: 35vh;
+  filter: drop-shadow(0 -3px 12px rgb(14 18 36 / 0.42));
+}
+.village__drifts {
+  height: 19vh;
+  filter: drop-shadow(0 -4px 14px rgb(14 18 36 / 0.35));
+}
+
+/* Fenêtres du hameau : certaines s'allument quand tout le village fête */
+.hamlet-win {
+  fill: #ffd27a;
+  transition: fill 1.2s var(--ease-out-expo);
+}
+.hamlet-win[data-off] {
+  fill: #3b4268;
+}
+.village[data-mood="bright"] .hamlet-win[data-off] {
+  fill: #ffd27a;
+}
+
+.village__snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Humeurs : la nuit tombe pendant le suspense, le village s'illumine
+ * à la révélation. */
+.village__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-night-950);
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out-expo);
+}
+.village__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    75% 60% at 50% 100%,
+    rgb(255 200 90 / 0.3),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out-expo);
+}
+.village[data-mood="focus"] .village__dim {
+  opacity: 0.22;
+}
+.village[data-mood="tension"] .village__dim {
+  opacity: 0.58;
+}
+.village[data-mood="bright"] .village__glow {
+  opacity: 1;
+}
+
+/* Lettres découpées posées sur le ciel */
+.cutout {
+  text-shadow:
+    0 2px 0 rgb(18 22 40 / 0.55),
+    0 8px 18px rgb(10 14 30 / 0.45);
+}
+
+/* ═════════════════════════ Guirlande lumineuse ═════════════════════════ */
+
+.garland {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  translate: -50% 0;
+  height: clamp(48px, 9vh, 112px);
+  pointer-events: none;
+}
+.garland svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.garland__halo {
+  opacity: 0.25;
+  animation: garland-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes garland-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* ═════════════════════════ Les maisons (accueil) ═════════════════════════ */
+
+/* La grande rue, sur une seule rangée : les maisons rétrécissent pour
+ * tenir dans l'écran (sans descendre sous une taille lisible) ; au-delà,
+ * on fait défiler la rue du doigt. --units vient de <HomeScreen />. */
+.street-wrap {
+  /* Bornée par la largeur de l'écran ET par sa hauteur */
+  --hu: clamp(
+    0.8px,
+    min(
+      calc((min(100vw, 72rem) - 2.5rem) / var(--units, 800)),
+      calc(100dvh / 700)
+    ),
+    1.18px
+  );
+  position: relative;
+  z-index: 0;
+  width: 100%;
+}
+/* La neige de la rue, d'un bord à l'autre de l'écran */
+.street-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(100% - 80 * var(--hu));
+  left: 50%;
+  width: 100vw;
+  height: 200vh;
+  translate: -50% 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C80 8 160 30 300 18S520 6 600 22V40H0Z' fill='%23f6f2ea'/%3E%3C/svg%3E")
+    0 0 / 600px 40px repeat-x,
+    linear-gradient(var(--color-snow), var(--color-snow)) 0 39px / 100% 100%
+    no-repeat;
+}
+
+.street {
+  display: flex;
+  justify-content: safe center;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-inline: -1rem;
+  padding: clamp(1.5rem, 4vh, 2.5rem) 1.25rem 0;
+  perspective: 1100px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.street::-webkit-scrollbar {
+  display: none;
+}
+.street > li {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.house {
+  position: relative;
+  display: block;
+  width: calc(var(--w) * var(--hu));
+  container-type: inline-size;
+  outline: none;
+  text-align: center;
+}
+.house__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: translate 0.45s var(--ease-spring);
+}
+.house:is(:hover, :focus-visible):not([data-status="opened"]) .house__art {
+  translate: 0 -5px;
+}
+.house__glass {
+  transition: fill 0.5s var(--ease-out-expo);
+}
+/* En passant devant une maison qui attend, on allume le rez-de-chaussée */
+.house[data-status="pending"]:is(:hover, :focus-visible)
+.house__glass[data-ground] {
+  fill: #e2ae55;
+}
+
+/* Planche en bois plantée dans la neige, avec le nom */
+.house__plank {
+  position: absolute;
+  left: 50%;
+  top: var(--plank-y);
+  max-width: 94%;
+  translate: -50% 0;
+  rotate: var(--tilt);
+  padding: 1.8cqw 5cqw 1.4cqw;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.5cqw;
+  line-height: 1;
+  color: #fbf1df;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: var(--color-wood);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.1) 0 0.6cqw,
+      transparent 0.6cqw 2.8cqw
+    ),
+    var(--tex-grain);
+  border-radius: 1.6cqw;
+  box-shadow:
+    inset 0 0.5cqw 0 rgb(255 255 255 / 0.12),
+    0 1cqw 0 var(--color-wood-dark),
+    0 2.4cqw 3cqw -1cqw rgb(14 18 36 / 0.5);
+  transition: rotate 0.4s var(--ease-spring);
+}
+.house__plank[data-long] {
+  font-size: 10cqw;
+}
+.house__plank[data-xlong] {
+  font-size: 8cqw;
+}
+.house:is(:hover, :focus-visible) .house__plank {
+  rotate: calc(var(--tilt) * -1);
+}
+.house:focus-visible .house__plank {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 3px;
+}
+.house__status {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: var(--status-y);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: max(0.62rem, 6.4cqw);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ink-faint);
+}
+.house[data-status="opening"] .house__status {
+  color: var(--color-ink-red);
+}
+.house[data-status="opened"] .house__status {
+  color: var(--color-ink-green);
+}
+
+/* Fumée de cheminée (maisons illuminées) */
+.smoke circle {
+  fill: rgb(236 239 247 / 0.8);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smoke 5.2s ease-out infinite;
+}
+.smoke circle:nth-child(2) {
+  animation-delay: -1.75s;
+}
+.smoke circle:nth-child(3) {
+  animation-delay: -3.5s;
+}
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.5;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    translate: 9px -42px;
+    scale: 2.1;
+  }
+}
+
+/* ═════════════════════════ Pastilles et étiquettes ═════════════════════════ */
+
+/* Gommette autocollante (« Nouvelle ! », « Tirée ×2 »…) */
+.sticker {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.5em 0.85em 0.42em;
+  font-family: var(--font-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff8ec;
+  background-color: var(--color-ink-red);
+  background-image: var(--tex-grain);
+  border: 0.16em solid #fffaf2;
+  border-radius: 999px;
+  box-shadow:
+    0 0.1em 0 rgb(0 0 0 / 0.12),
+    0 0.3em 0.7em rgb(14 18 36 / 0.42);
+}
+.sticker[data-tone="green"] {
+  background-color: var(--color-ink-green);
+}
+.sticker[data-tone="lamp"] {
+  color: var(--color-ink);
+  background-color: var(--color-lamp);
+}
+.sticker[data-shape="round"] {
+  aspect-ratio: 1;
+  padding: 0.7em;
+  border-radius: 50%;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Étiquette de prix du marché, de la couleur du décor de la carte */
+.rtag {
+  --tag: var(--color-scene-maison);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.46em 0.85em 0.4em 1.55em;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff8ec;
+  background-color: var(--tag);
+  background-image: var(--tex-grain);
+  border-radius: 0 0.3em 0.3em 0;
+  clip-path: polygon(0.75em 0, 100% 0, 100% 100%, 0.75em 100%, 0 50%);
+}
+.rtag::before {
+  content: "";
+  position: absolute;
+  left: 0.6em;
+  top: 50%;
+  width: 0.36em;
+  height: 0.36em;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: rgb(22 28 46 / 0.6);
+  box-shadow: 0 0 0 0.1em rgb(255 255 255 / 0.4);
+}
+.rtag[data-scene="foret"] {
+  --tag: var(--color-scene-foret);
+}
+.rtag[data-scene="givre"] {
+  --tag: var(--color-scene-givre);
+}
+.rtag[data-scene="boulangerie"] {
+  --tag: var(--color-scene-boulangerie);
+}
+.rtag[data-kind="person"] {
+  --tag: var(--color-person);
+}
+
+/* Bout de scotch kraft qui tient un mot sur une carte */
+.tape {
+  position: absolute;
+  width: 4.6rem;
+  height: 1.55rem;
+  background-color: rgb(236 214 168 / 0.78);
+  background-image: var(--tex-grain);
+  box-shadow: 0 1px 2px rgb(60 40 30 / 0.22);
+  /* Bords dentelés, déchirés à la main */
+  clip-path: polygon(
+    0 8%,
+    4% 0,
+    96% 4%,
+    100% 0,
+    98% 30%,
+    100% 62%,
+    97% 100%,
+    3% 94%,
+    0 100%,
+    2% 58%
+  );
+}
+
+/* ═════════════════════════ Étiquette cadeau (révélation) ═════════════════════════ */
+
+.gifttag {
+  position: relative;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: var(--tex-grain), var(--tex-mottle);
+  border-radius: 20px 20px 12px 12px;
+  box-shadow:
+    inset 0 0 0 10px var(--color-paper),
+    inset 0 0 0 12px var(--color-ink-red),
+    inset 0 0 0 15px var(--color-paper),
+    inset 0 0 0 16px rgb(194 59 46 / 0.5),
+    0 3px 8px rgb(15 20 40 / 0.25),
+    0 28px 50px -20px rgb(15 20 40 / 0.75);
+}
+.gifttag__hole {
+  position: absolute;
+  left: 50%;
+  top: 1.35rem;
+  width: 1.15rem;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-night-800);
+  box-shadow:
+    0 0 0 0.3rem #fffaf0,
+    0 0 0 0.36rem rgb(42 35 33 / 0.18),
+    inset 0 2px 3px rgb(0 0 0 / 0.55);
+}
+.gifttag__twine {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1.95rem);
+  width: 3rem;
+  height: 6rem;
+  translate: -50% 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ═════════════════════════ Portes (transition) ═════════════════════════ */
+
+.doors {
+  --wreath: clamp(150px, 24vmin, 270px);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5vw;
+  overflow: hidden;
+  background-color: #a3332a;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgb(40 8 4 / 0.22) 0 2px,
+      transparent 2px 12.5%
+    ),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05), rgb(0 0 0 / 0.14)),
+    var(--tex-grain);
+  will-change: transform;
+}
+.door--left {
+  left: 0;
+  box-shadow: inset -8px 0 14px rgb(30 6 4 / 0.35);
+}
+.door--right {
+  right: 0;
+  box-shadow: inset 8px 0 14px rgb(30 6 4 / 0.35);
+}
+.door__panel {
+  position: absolute;
+  inset: 8vh 5vw;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 6px rgb(40 8 4 / 0.2),
+    inset 0 0 0 9px rgb(255 225 200 / 0.08),
+    0 0 0 3px rgb(255 225 200 / 0.07);
+}
+.door--left .door__panel {
+  right: 3vw;
+}
+.door--right .door__panel {
+  left: 3vw;
+}
+.door__handle {
+  position: absolute;
+  top: 54%;
+  width: 1.3rem;
+  height: 4.6rem;
+  border-radius: 0.7rem;
+  background: #2b221f;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.15),
+    0 4px 8px rgb(0 0 0 / 0.4);
+}
+.door--left .door__handle {
+  right: 1.6rem;
+}
+.door--right .door__handle {
+  left: 1.6rem;
+}
+/* La couronne est partagée entre les deux battants */
+.door__wreath {
+  position: absolute;
+  top: 18vh;
+  width: var(--wreath);
+}
+.door--left .door__wreath {
+  left: calc(50vw - var(--wreath) / 2);
+}
+.door--right .door__wreath {
+  left: calc(0.5vw - var(--wreath) / 2);
+}
+
+.house__glow {
+  transition: opacity 0.6s var(--ease-out-expo);
+}

@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "dernier-chocolat",
+      "number": 1,
+      "name": "Le moignon de la salle de sport",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ANECDOTE",
+      "image": "/cards/le-moignon-de-la-salle-de-sport-775f8d55.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 1
+      },
+      "emoji": "🍫",
+      "power": {
+        "name": "INVOCATION DU MOIGNON",
+        "text": "Axoulle se moque d'un moignon, une dame avec un moignon apparaît instantanément derrière elle"
+      },
+      "stats": [
+        {
+          "label": "Envie de disparaître d'Axelle",
+          "value": 99
+        },
+        {
+          "label": "Productivité à la salle de sport",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "mission-portugal",
+      "number": 2,
+      "name": "Mission portugal",
+      "kind": "card",
+      "scene": "givre",
+      "category": "OUTFIT",
+      "image": "/cards/mission-portugal-f5623bb0.webp",
+      "imageFocus": {
+        "x": 51,
+        "y": 14
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "TRANSFORMATION",
+        "text": "Axelle retape une maison en quelques heures grâce à son nouvel outfit"
+      },
+      "stats": [
+        {
+          "label": "Peinture",
+          "value": 95
+        },
+        {
+          "label": "Bétonnière",
+          "value": 85
+        },
+        {
+          "label": "Style",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "hyrox-amsterdam",
+      "number": 3,
+      "name": "Hyrox amsterdam",
+      "kind": "card",
+      "scene": "foret",
+      "category": "SPORT",
+      "emoji": "🎁"
+    },
+    {
+      "id": "cyril-en-y",
+      "number": 4,
+      "name": "Cyril en Y",
+      "kind": "card",
+      "scene": "givre",
+      "category": "ANECDOTE",
+      "image": "/cards/carte-09a5f326.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 50
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "LA POSE DU Y",
+        "text": "Pour sa toute première fois au ski, Cyril tente une descente mais finit par inventer une nouvelle figure géométrique dans la poudreuse."
+      },
+      "stats": [
+        {
+          "label": "Souplesse invonlontaire",
+          "value": 95
+        },
+        {
+          "label": "Style et élégance sur la piste",
+          "value": 12
+        },
+        {
+          "label": "Aérodynamisme sur la piste",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "cyril-et-la-piste-infinie",
+      "number": 5,
+      "name": "Cyril et la piste infinie",
+      "kind": "card",
+      "scene": "givre",
+      "category": "ANECDOTE",
+      "image": "/cards/cyril-et-la-piste-infinie-c9eff723.webp",
+      "imageFocus": {
+        "x": 45,
+        "y": 63
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "UN POTEAU C'EST 100 MÈTRES",
+        "text": "Fatigué par une énième chute en haut d'une piste rouge interminable, Cyril tente de se rassurer (ou de nous achever) avec une estimation distance très personnelle."
+      },
+      "stats": [
+        {
+          "label": "Épuisement physique et mental",
+          "value": 99
+        },
+        {
+          "label": "Précision de la mesure",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "cyril-le-gourmand",
+      "number": 6,
+      "name": "Cyril le gourmand",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ANECDOTE",
+      "image": "/cards/carte-48b272cb.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 50
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "ATTAQUE DE LA GAUFRE",
+        "text": "Cyril ne peut pas résister à l'appel du sucre. Une gaufre ou une glace apparaît, et il s'en met immédiatement partout sur le visage en moins de deux secondes, prêt à tout pour ne pas en perdre une seule miette !"
+      },
+      "stats": [
+        {
+          "label": "Résistance aux douceurs sucrées",
+          "value": 0
+        },
+        {
+          "label": "Traces de chocolat sur le visage",
+          "value": 98
+        }
+      ]
+    },
+    {
+      "id": "molly",
+      "number": 7,
+      "name": "Molly",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "ANIMAL",
+      "image": "/cards/molly-b24f9793.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 50
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "ACTIVATION TWINS",
+        "text": "Molly se dédouble, sa jumelle s'appelle Nala"
+      },
+      "stats": [
+        {
+          "label": "Sociable",
+          "value": 25
+        },
+        {
+          "label": "Bruyante",
+          "value": 5
+        },
+        {
+          "label": "Sage",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "id": "nala",
+      "number": 8,
+      "name": "Nala",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "ANIMAL",
+      "emoji": "🎁",
+      "power": {
+        "name": "ACTIVATION TWINS",
+        "text": "Nala se dédouble, sa jumelle s'appelle Molly"
+      }
+    },
+    {
+      "id": "loki",
+      "number": 9,
+      "name": "Loki",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "ANIMAL",
+      "image": "/cards/loki-970e915f.webp",
+      "imageFocus": {
+        "x": 51,
+        "y": 22
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "ULTRA INSTINCT",
+        "text": "Loki repère à 10km une nourriture qui tombe au sol, l'attrape à toute vitesse et s'enfuit rapidement."
+      },
+      "stats": [
+        {
+          "label": "FAIM",
+          "value": 99
+        },
+        {
+          "label": "Préfère les hommes",
+          "value": 80
+        },
+        {
+          "label": "BAGAARRE",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "la-folle-de-gta",
+      "number": 10,
+      "name": "La folle de Gta",
+      "kind": "card",
+      "scene": "foret",
+      "category": "PERSONNAGE",
+      "image": "/cards/la-folle-de-gta-f316db37.webp",
+      "imageFocus": {
+        "x": 51,
+        "y": 15
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "CONDUITE DANGEREUSE",
+        "text": "Axoulle se met à conduire, elle écrase toutes les personnes sur son chemin... et termine dans un poteau."
+      },
+      "stats": [
+        {
+          "label": "Dangeureuse",
+          "value": 90
+        },
+        {
+          "label": "Permis de conduire",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "darko",
+      "number": 11,
+      "name": "Darko",
+      "kind": "card",
+      "scene": "maison",
+      "category": "personnage",
+      "image": "/cards/darko-b9cc57ab.webp",
+      "imageFocus": {
+        "x": 25,
+        "y": 30
+      },
+      "emoji": "🎁"
+    },
+    {
+      "id": "les-maries",
+      "number": 12,
+      "name": "Les mariés",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "PERSONNAGE",
+      "image": "/cards/les-maries-539d38d0.webp",
+      "imageFocus": {
+        "x": 67,
+        "y": 42
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "DANCEFLOOR",
+        "text": "Tous les participants viennent sur la scène et se mettent à danser sur Tití Me Preguntó 🎶"
+      },
+      "stats": [
+        {
+          "label": "BEAUX",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "legende-lea",
+      "number": 13,
+      "name": "Axoulle",
+      "kind": "person",
+      "category": "Légende du réveillon",
+      "image": "/cards/axoulle-d85e0b7c.webp",
+      "imageFocus": {
+        "x": 4,
+        "y": 50
+      },
+      "emoji": "👑",
+      "power": {
+        "name": "Rire contagieux",
+        "text": "Fait rire toute la table instantanément"
+      },
+      "stats": [
+        {
+          "label": "Rire",
+          "value": 100
+        },
+        {
+          "label": "Problèmes de digestion",
+          "value": 85
+        }
+      ],
+      "flavor": "Attention aux stickers.",
+      "participantId": "axelle"
+    },
+    {
+      "id": "legende-tom",
+      "number": 14,
+      "name": "Marco",
+      "kind": "person",
+      "image": "/cards/marco-4aec4cdb.webp",
+      "imageFocus": {
+        "x": 60,
+        "y": 58
+      },
+      "emoji": "🌟",
+      "power": {
+        "name": "CRÉATEUR DE BOURBIER",
+        "text": "Marco t'emmènes dans un bourbier avec lui"
+      },
+      "stats": [
+        {
+          "label": "Drôle",
+          "value": 90
+        },
+        {
+          "label": "Problèmes de digestion",
+          "value": 60
+        }
+      ],
+      "flavor": "S'endort en 30 secondes dans un canapé",
+      "participantId": "marco"
+    },
+    {
+      "id": "legende-ines",
+      "number": 15,
+      "name": "Aurélie",
+      "kind": "person",
+      "image": "/cards/aurelie-55ac75f7.webp",
+      "imageFocus": {
+        "x": 41,
+        "y": 80
+      },
+      "emoji": "🦊",
+      "power": {
+        "name": "ATTAQUE DE PINCEAUX",
+        "text": "???"
+      },
+      "stats": [
+        {
+          "label": "Artistique & Créativité",
+          "value": 75
+        },
+        {
+          "label": "Tueurs en série",
+          "value": 90
+        }
+      ],
+      "flavor": "LA PATRONNE DE CREA LATTE",
+      "participantId": "aurelie"
+    },
+    {
+      "id": "legende-hugo",
+      "number": 16,
+      "name": "Rems",
+      "kind": "person",
+      "emoji": "💃",
+      "power": {
+        "name": "Danse interdite",
+        "text": "Déclenche une piste de danse spontanée au milieu du salon."
+      },
+      "stats": [
+        {
+          "label": "Prestige",
+          "value": 100
+        },
+        {
+          "label": "Mérite un cadeau",
+          "value": 100
+        }
+      ],
+      "flavor": "On raconte qu'un Noël sans Hugo n'est qu'un mardi ordinaire.",
+      "participantId": "remy"
+    },
+    {
+      "id": "legende-max",
+      "number": 17,
+      "name": "Cyril",
+      "kind": "person",
+      "emoji": "🍪",
+      "power": {
+        "name": "??",
+        "text": "??"
+      },
+      "stats": [
+        {
+          "label": "Calme",
+          "value": 60
+        },
+        {
+          "label": "??",
+          "value": 100
+        }
+      ],
+      "flavor": "??",
+      "participantId": "cyril"
+    },
+    {
+      "id": "legende-zoe",
+      "number": 18,
+      "name": "Mattei",
+      "kind": "person",
+      "image": "/cards/mattei-9b3ac1d4.webp",
+      "imageFocus": {
+        "x": 38,
+        "y": 71
+      },
+      "emoji": "⭐",
+      "power": {
+        "name": "LANCER DE FRISBEE",
+        "text": "Mattei lance le frisbee, il tape le mur... il se casse en deux"
+      },
+      "stats": [
+        {
+          "label": "Gentillesse",
+          "value": 100
+        },
+        {
+          "label": "Lancer de frisbee",
+          "value": 0
+        }
+      ],
+      "participantId": "mattei"
+    },
+    {
+      "id": "louise",
+      "number": 19,
+      "name": "Louise",
+      "kind": "person",
+      "emoji": "🎁",
+      "power": {
+        "name": "???",
+        "text": "???"
+      },
+      "stats": [
+        {
+          "label": "CALME",
+          "value": 90
+        },
+        {
+          "label": "???",
+          "value": 50
+        }
+      ],
+      "flavor": "Vous pourriez ne pas être sur la vidéo",
+      "participantId": "louise"
+    }
+  ]
+}

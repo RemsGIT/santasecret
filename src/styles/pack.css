@@ -1,0 +1,464 @@
+/* ═════════════════════════ Le booster ═════════════════════════
+ * Un vrai paquet de cartes : sachet bombé, soudures striées et dentelées
+ * en haut et en bas, illustration imprimée (le village, et la maison du
+ * participant au centre), logo, badge « 6 cartes ». On l'ouvre en tirant
+ * la languette sous la soudure du haut.
+ */
+
+.pack {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  width: 80%;
+  aspect-ratio: 0.54;
+  translate: -50% 0;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    --rx 0.7s var(--ease-out-expo),
+    --ry 0.7s var(--ease-out-expo),
+    --mx 0.7s var(--ease-out-expo),
+    --my 0.7s var(--ease-out-expo),
+    --hyp 0.7s var(--ease-out-expo);
+}
+.pack[data-active] {
+  transition-duration: 0.09s;
+}
+
+/* Ombre portée statique */
+.pack__shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -3.5%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 14 30 / 0.6), transparent);
+  pointer-events: none;
+}
+
+.pack__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--color-snow);
+}
+
+/* L'illustration : le village la nuit, imprimé sur le sachet */
+.bst__scene {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--tex-grain),
+    linear-gradient(
+      180deg,
+      #1f2742 0%,
+      #2b3556 22%,
+      #3d4772 40%,
+      #615d8b 54%,
+      #9a83a0 64%,
+      #d6a6a0 72%,
+      #eec3a3 80%
+    );
+}
+.bst__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bst__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: 110cqw;
+  aspect-ratio: 1;
+  translate: -50% 40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 200 90 / 0.5),
+    rgb(255 200 90 / 0.14) 55%,
+    transparent
+  );
+}
+/* La maison du participant : hauteur bornée pour ne pas toucher le logo */
+.bst__house {
+  position: absolute;
+  left: 50%;
+  bottom: 26%;
+  height: 36%;
+  width: auto;
+  max-width: 54cqw;
+  translate: -50% 0;
+}
+
+/* Soudures striées */
+.bst__crimp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 2.7cqw;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(255 236 214 / 0.85);
+  background-color: #8a241d;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.3) 0 0.55cqw,
+      rgb(255 255 255 / 0.12) 0.55cqw 1cqw,
+      transparent 1cqw 1.7cqw
+    ),
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.22));
+}
+.bst__crimp[data-edge="top"] {
+  top: 0;
+  height: var(--tear-y);
+  box-shadow: 0 0.8cqw 1.6cqw rgb(10 5 5 / 0.35);
+}
+.bst__crimp[data-edge="bottom"] {
+  bottom: 0;
+  height: 7%;
+  box-shadow: 0 -0.8cqw 1.6cqw rgb(10 5 5 / 0.35);
+}
+.bst__crimp span {
+  padding: 0.6cqw 2cqw 0.4cqw;
+  background: rgb(60 10 8 / 0.55);
+  border-radius: 1cqw;
+}
+
+/* Logo en lettres découpées, avec leur épaisseur de carton rouge */
+.bst__logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--tear-y) + 3.4cqw);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.bst__logo small {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 2.8cqw;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgb(246 242 234 / 0.8);
+}
+.bst__logo b {
+  margin-top: 1.2cqw;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17.5cqw;
+  line-height: 0.88;
+  color: #fbf6ec;
+  text-shadow:
+    0 0.6cqw 0 #a5302a,
+    0 1.2cqw 0 #6e1c17,
+    0 2.4cqw 3cqw rgb(10 14 30 / 0.55);
+}
+.bst__logo em {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11cqw;
+  line-height: 1;
+  color: var(--color-lamp);
+  text-shadow:
+    0 0.5cqw 0 #a5302a,
+    0 1cqw 0 #6e1c17,
+    0 2cqw 2.6cqw rgb(10 14 30 / 0.55);
+}
+
+/* Badge « 6 cartes », comme une gommette collée sur le paquet */
+.bst__badge {
+  position: absolute;
+  right: 5cqw;
+  bottom: calc(7% + 15cqw);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 19cqw;
+  aspect-ratio: 1;
+  padding-bottom: 1cqw;
+  rotate: 12deg;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 2.7cqw;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background-color: var(--color-lamp);
+  background-image: var(--tex-grain);
+  border: 0.9cqw solid #fffaf2;
+  border-radius: 50%;
+  box-shadow: 0 0.8cqw 1.6cqw rgb(10 14 30 / 0.45);
+}
+.bst__badge b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 9.5cqw;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+/* Le sachet est bombé : bords plus sombres, reflets de la pellicule */
+.bst__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.42) 0%,
+      rgb(0 0 0 / 0.12) 5%,
+      rgb(255 255 255 / 0.16) 13%,
+      rgb(255 255 255 / 0) 25%,
+      transparent 70%,
+      rgb(255 255 255 / 0.08) 84%,
+      rgb(0 0 0 / 0.14) 94%,
+      rgb(0 0 0 / 0.44) 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 10%,
+      rgb(255 255 255 / 0.1) 12%,
+      transparent 18%,
+      transparent 86%,
+      rgb(0 0 0 / 0.18) 93%
+    );
+}
+/* Étiquette au nom du participant, collée sur le sachet */
+.bst__label {
+  position: absolute;
+  left: 6cqw;
+  bottom: calc(7% + 5cqw);
+  z-index: 1;
+  max-width: 58cqw;
+  padding: 2cqw 4cqw 1.6cqw;
+  rotate: -4deg;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: var(--tex-grain);
+  border-radius: 1.6cqw;
+  box-shadow:
+    inset 0 0 0 0.6cqw var(--color-paper),
+    inset 0 0 0 0.8cqw rgb(194 59 46 / 0.6),
+    0 0.8cqw 1.6cqw rgb(10 14 30 / 0.45);
+}
+.bst__label small {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.4cqw;
+  line-height: 1;
+  color: var(--color-ink-red);
+}
+.bst__label b {
+  display: block;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 8.4cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Plis de la pellicule près des soudures */
+.bst__creases {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Pellicule métallisée : léger arc-en-ciel et reflets qui suivent le
+ * pointeur (ou balaient le sachet tout seuls au repos). */
+.bst__foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.bst__foil::before,
+.bst__foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bst__foil::before {
+  background-image: repeating-linear-gradient(
+    115deg,
+    #ff8484 0%,
+    #ffd170 6%,
+    #9ff3a6 12%,
+    #74d8ff 18%,
+    #b5a2ff 24%,
+    #ff96d4 30%,
+    #ff8484 36%
+  );
+  background-size: 400% 400%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color;
+  opacity: calc(0.05 + var(--hyp) * 0.13);
+}
+.bst__foil::after {
+  background: linear-gradient(
+    100deg,
+    transparent calc(var(--mx) - 42%),
+    rgb(255 255 255 / 0.22) calc(var(--mx) - 30%),
+    transparent calc(var(--mx) - 20%),
+    transparent calc(var(--mx) - 7%),
+    rgb(255 255 255 / 0.42) calc(var(--mx) - 2.5%),
+    transparent calc(var(--mx) + 2%)
+  );
+  mix-blend-mode: screen;
+  opacity: calc(0.35 + var(--hyp) * 0.4);
+}
+.pack:not([data-active]) {
+  animation: foil-drift 6.5s ease-in-out infinite;
+}
+
+/* Le booster flotte doucement, sauf quand on tire la languette */
+.pack-float {
+  animation: pack-float 4.6s ease-in-out infinite;
+}
+.pack-float:has(.pack[data-pulling]) {
+  animation-play-state: paused;
+}
+@keyframes pack-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -0.6deg;
+  }
+  50% {
+    translate: 0 -1.4%;
+    rotate: 0.6deg;
+  }
+}
+
+/* Pointillés à déchirer */
+.pack__tear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tear-y);
+  z-index: 4;
+  height: 0;
+  border-top: 0.5cqw dashed rgb(255 238 215 / 0.8);
+  pointer-events: none;
+}
+/* Fente qui s'ouvre à mesure qu'on tire */
+.pack__slit {
+  position: absolute;
+  left: 0;
+  top: var(--tear-y);
+  z-index: 4;
+  height: 1.4cqw;
+  translate: 0 -50%;
+  width: calc(var(--tear-progress, 0) * 100%);
+  background: linear-gradient(180deg, #120a0a, #3a1512);
+  box-shadow: 0 0.3cqw 0 rgb(255 225 200 / 0.2);
+  pointer-events: none;
+}
+/* Languette à tirer */
+.pack__handle {
+  position: absolute;
+  top: var(--tear-y);
+  left: calc(var(--tear-progress, 0) * 100%);
+  z-index: 5;
+  translate: -30% -50%;
+  padding: 1.8cqw 5.6cqw 1.6cqw 2.6cqw;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 3.6cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-red);
+  background-color: var(--color-paper);
+  background-image: var(--tex-grain);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 3cqw) 0,
+    100% 50%,
+    calc(100% - 3cqw) 100%,
+    0 100%
+  );
+  pointer-events: none;
+}
+/* Une fois la bande arrachée, la languette part avec elle */
+.pack[data-torn] .pack__handle {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pack:not([data-pulling]) .pack__handle {
+  animation: handle-nudge 2.2s var(--ease-out-expo) infinite;
+}
+@keyframes handle-nudge {
+  0%,
+  60%,
+  100% {
+    translate: -30% -50%;
+  }
+  75% {
+    translate: -10% -50%;
+  }
+}
+.pack__hit {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: calc(var(--tear-y) - 8%);
+  height: 16%;
+  z-index: 6;
+  cursor: grab;
+  touch-action: none;
+}
+.pack__hit:active {
+  cursor: grabbing;
+}
+
+@keyframes card-tremble {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: -1.5px 1px;
+    rotate: -0.6deg;
+  }
+  50% {
+    translate: 1.5px -1px;
+    rotate: 0.5deg;
+  }
+  75% {
+    translate: -1px -1px;
+    rotate: -0.3deg;
+  }
+}
+.tremble {
+  animation: card-tremble 0.18s linear infinite;
+}

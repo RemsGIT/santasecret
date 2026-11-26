@@ -1,0 +1,871 @@
+/* ═════════════════════════ Carte à collectionner ═════════════════════════
+ * Les cartes du Village : cadre épais de la couleur de la rareté, coins
+ * arrondis, encadré de papier découpé posé par-dessus (avec sa petite
+ * ombre), nom à l'enseigne gothique, fenêtre d'illustration cintrée,
+ * bandeau de type, texte et pied de carte numéroté.
+ *
+ * Toutes les dimensions internes sont en cqw : la carte s'adapte à
+ * n'importe quelle taille. Au repos, elle est entièrement statique ; seul
+ * le reflet dépend du pointeur.
+ */
+
+.tcg {
+  /* Cadre, papier, bandeau et ciel de l'illustration, selon le décor */
+  --frame: #b48c5c;
+  --frame-ink: rgb(255 246 230 / 0.92);
+  --frame-line: rgb(255 246 230 / 0.45);
+  --paper: #fbf6ea;
+  --band: #8c7a66;
+  --ink-accent: var(--color-scene-maison);
+  --art-sky: #e7dfcf;
+  --foot-bottom: 2cqw;
+  --foot-right: 5.4cqw;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  container-type: inline-size;
+  perspective: 1100px;
+  text-align: left;
+  transition:
+    --rx 0.7s var(--ease-out-expo),
+    --ry 0.7s var(--ease-out-expo),
+    --mx 0.7s var(--ease-out-expo),
+    --my 0.7s var(--ease-out-expo),
+    --hyp 0.7s var(--ease-out-expo);
+}
+.tcg[data-active] {
+  transition-duration: 0.09s;
+}
+/* Sapin */
+.tcg[data-scene="foret"] {
+  --frame: #2d6a4f;
+  --frame-ink: rgb(246 242 234 / 0.92);
+  --frame-line: rgb(255 255 255 / 0.4);
+  --paper: #f3f5ec;
+  --band: #2d6a4f;
+  --ink-accent: var(--color-scene-foret);
+  --art-sky: #d8e5d2;
+}
+/* Givre */
+.tcg[data-scene="givre"] {
+  --frame: #2f6290;
+  --frame-ink: rgb(246 242 234 / 0.92);
+  --frame-line: rgb(255 255 255 / 0.45);
+  --paper: #f0f4f8;
+  --band: #2f6290;
+  --ink-accent: var(--color-scene-givre);
+  --art-sky: #d2e0ec;
+}
+/* Pain d'épices glacé */
+.tcg[data-scene="boulangerie"] {
+  --frame: #a8652f;
+  --frame-ink: rgb(255 248 236 / 0.95);
+  --frame-line: transparent;
+  --paper: #fcf3e6;
+  --band: #8a4f22;
+  --ink-accent: var(--color-scene-boulangerie);
+  --art-sky: #f2ddc5;
+  --foot-bottom: 2.6cqw;
+}
+/* Légende : rouge de Noël, neige sur le haut et couronne */
+.tcg[data-kind="person"] {
+  --frame: #b8322a;
+  --frame-ink: rgb(255 244 226 / 0.95);
+  --frame-line: rgb(255 240 220 / 0.7);
+  --paper: #fcf2df;
+  --band: #2d6a4f;
+  --ink-accent: var(--color-person);
+  --art-sky: #f5dcc8;
+  --foot-right: 21cqw;
+}
+
+.tcg__tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+.tcg[data-active] .tcg__tilt {
+  will-change: transform;
+}
+
+.tcg__card,
+.tcg__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 4.6cqw;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 0 0.3cqw rgb(255 255 255 / 0.18),
+    0 0.4cqw 0.8cqw rgb(0 0 0 / 0.3),
+    0 5cqw 9cqw -4cqw rgb(0 0 0 / 0.6);
+}
+
+/* Le cadre, en carton teinté */
+.tcg__card {
+  color: var(--color-ink);
+  background-color: var(--frame);
+  background-image:
+    linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.16) 0%,
+      transparent 35%,
+      transparent 70%,
+      rgb(0 0 0 / 0.12) 100%
+    ),
+    var(--tex-grain);
+}
+/* Givre : semis de petits points blancs sur le cadre */
+.tcg[data-scene="givre"] .tcg__card {
+  background-image:
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.24) 0.34cqw,
+      transparent 0.44cqw
+    )
+    0 0 / 3.3cqw 3.3cqw,
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.14) 0.24cqw,
+      transparent 0.34cqw
+    )
+    1.65cqw 1.65cqw / 3.3cqw 3.3cqw,
+    var(--tex-grain);
+}
+/* Pain d'épices : perles de glaçage tout autour */
+.tcg[data-scene="boulangerie"] .tcg__card::before {
+  content: "";
+  position: absolute;
+  inset: 1.05cqw;
+  border: 1.1cqw dotted #fff5e4;
+  border-radius: 3.8cqw;
+  pointer-events: none;
+}
+
+/* Encadré de papier découpé, posé sur le cadre */
+.cardf {
+  position: absolute;
+  inset: 3.3cqw 3.3cqw 7.8cqw;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  padding: 1.9cqw 2.3cqw 2.2cqw;
+  border-radius: 2.6cqw;
+  background-color: var(--paper);
+  background-image: var(--tex-grain), var(--tex-mottle);
+  outline: 0.35cqw solid var(--frame-line);
+  outline-offset: 0.9cqw;
+  box-shadow:
+    inset 0 0.3cqw 0 rgb(255 255 255 / 0.8),
+    0 0.5cqw 0 rgb(30 15 5 / 0.18),
+    0 1.4cqw 2.2cqw -1cqw rgb(30 15 5 / 0.4);
+}
+
+/* Bandeau du nom */
+.cardf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  min-height: 9cqw;
+  padding: 0 0.4cqw;
+}
+.cardf__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 8.6cqw;
+  line-height: 0.95;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.cardf__name[data-long] {
+  font-size: 6.8cqw;
+}
+
+/* Fenêtre d'illustration cintrée, découpée dans le papier */
+.cardf__art {
+  position: relative;
+  flex: none;
+  height: 58cqw;
+  overflow: hidden;
+  border-radius: 26cqw 26cqw 1.8cqw 1.8cqw / 18cqw 18cqw 1.8cqw 1.8cqw;
+  background-color: var(--art-sky);
+  box-shadow: 0 0 0 0.6cqw rgb(255 255 255 / 0.85);
+}
+.cardf__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cardf__art img {
+  filter: saturate(0.94) contrast(1.03);
+}
+/* Cadre de la photo : ses unités cqw / cqh sont celles du cadre. */
+.card-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+/*
+ * Photo zoomée ou dézoomée : à 100 %, elle couvre tout juste le cadre
+ * (comme « cover ») ; --z l'agrandit ou la réduit, et --fx / --fy
+ * placent le point focal au même endroit du cadre.
+ */
+.card-photo__fit {
+  position: absolute;
+  inset: 0;
+}
+.card-photo__box {
+  --w: calc(max(100cqw, 100cqh * var(--r)) * var(--z));
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) / var(--r));
+  left: calc((100cqw - var(--w)) * var(--fx));
+  top: calc((100cqh - var(--w) / var(--r)) * var(--fy));
+}
+.cardf__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1.2cqw 2.4cqw rgb(30 15 5 / 0.3),
+    inset 0 0 0 0.3cqw rgb(30 15 5 / 0.12);
+}
+/* L'illustration est posée au sol du décor (tapis, neige, étagère…) */
+.cardf__emoji {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6.5cqw;
+  font-size: 25cqw;
+  line-height: 1;
+  filter: drop-shadow(0 1.4cqw 0.8cqw rgb(0 0 0 / 0.22));
+}
+/* Ligne de type */
+.cardf__type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 1.1cqw 2.4cqw 0.9cqw;
+  border-radius: 1.2cqw;
+  background-color: var(--band);
+  background-image: var(--tex-grain);
+  color: rgb(255 248 236 / 0.96);
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 2.95cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0.4cqw 0 rgb(30 15 5 / 0.16);
+}
+.cardf__type span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardf__type span:last-child {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+/* Encadré de texte */
+.cardf__text {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3cqw;
+  padding: 0 0.6cqw;
+  overflow: hidden;
+}
+.cardf__ability-name {
+  font-weight: 700;
+  font-size: 3.6cqw;
+  line-height: 1.1;
+}
+/* Petit sapin devant le nom du pouvoir */
+.cardf__ability-name::before {
+  content: "";
+  display: inline-block;
+  width: 2.5cqw;
+  height: 2.8cqw;
+  margin-right: 1.2cqw;
+  translate: 0 0.25cqw;
+  background: var(--ink-accent);
+  clip-path: polygon(
+    50% 0,
+    78% 42%,
+    66% 42%,
+    100% 86%,
+    56% 86%,
+    56% 100%,
+    44% 100%,
+    44% 86%,
+    0 86%,
+    34% 42%,
+    22% 42%
+  );
+}
+.cardf__ability-text {
+  margin-top: 0.4cqw;
+  font-size: 3.2cqw;
+  line-height: 1.22;
+  color: var(--color-ink-soft);
+}
+.cardf__stats {
+  display: grid;
+  gap: 0.4cqw;
+}
+.cardf__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+  font-size: 3.05cqw;
+  line-height: 1.2;
+}
+.cardf__stat > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardf__stat > i {
+  flex: 1;
+  min-width: 3cqw;
+  border-bottom: 0.45cqw dotted rgb(42 35 33 / 0.4);
+  translate: 0 -0.6cqw;
+}
+.cardf__stat > b {
+  font-variant-numeric: tabular-nums;
+}
+.cardf__stat > b small {
+  font-weight: 400;
+  color: var(--color-ink-faint);
+}
+/* La blague, écrite à la main */
+.cardf__flavor {
+  margin-top: auto;
+  padding-top: 1.1cqw;
+  border-top: 0.25cqw dashed rgb(42 35 33 / 0.3);
+  font-family: var(--font-hand);
+  font-size: 3.75cqw;
+  line-height: 1.14;
+  color: var(--color-ink-blue);
+  text-wrap: balance;
+}
+
+/* Pied de carte, imprimé sur le cadre */
+.cardf__foot {
+  position: absolute;
+  left: 5.4cqw;
+  right: var(--foot-right);
+  bottom: var(--foot-bottom);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  height: 4cqw;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 2.4cqw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--frame-ink);
+}
+
+/* Neige posée sur le haut des légendes */
+.cardf__snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: 7cqw;
+  pointer-events: none;
+  filter: drop-shadow(0 0.4cqw 0.3cqw rgb(60 10 5 / 0.25));
+}
+/* Petite couronne dans le coin : elle ne mord que sur la blague et le pied,
+   qui lui laissent la place à droite. */
+.cardf__wreath {
+  position: absolute;
+  right: 0.6cqw;
+  bottom: 0;
+  z-index: 3;
+  width: 12.5cqw;
+  rotate: -8deg;
+  filter: drop-shadow(0 0.6cqw 0.5cqw rgb(40 10 5 / 0.4));
+}
+
+/* Reflet doux qui suit le pointeur */
+.tcg__light {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgb(255 248 225 / 0.6) 0%,
+    rgb(255 248 225 / 0.14) 30%,
+    transparent 65%
+  );
+  mix-blend-mode: soft-light;
+  opacity: var(--hyp);
+}
+
+/* ═════════════════════════ Dos de carte ═════════════════════════
+ * Une petite scène du village : la maison s'éclaire fenêtre après
+ * fenêtre avant qu'une carte rare se retourne.
+ */
+
+.tcg__back {
+  transform: rotateY(180deg);
+  background-color: #f7f0e1;
+  background-image: var(--tex-grain);
+}
+.tcg__back[data-front] {
+  transform: none;
+}
+.tcg__back-scene {
+  position: absolute;
+  inset: 3.2cqw;
+  overflow: hidden;
+  border-radius: 3cqw;
+  background:
+    var(--tex-grain),
+    linear-gradient(
+      180deg,
+      #222b47 0%,
+      #2a3455 18%,
+      #38426d 34%,
+      #555986 46%,
+      #7d7499 56%,
+      #ab8ba1 63%,
+      #d6a6a0 69%,
+      #ecbea2 76%
+    );
+  box-shadow: inset 0 0 0 0.35cqw rgb(30 20 20 / 0.25);
+}
+.tcg__back-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tcg__back-house {
+  position: absolute;
+  left: 50%;
+  bottom: 17%;
+  width: 62cqw;
+  translate: -50% 0;
+}
+/* Halo chaud qui grandit à chaque fenêtre allumée */
+.tcg__back-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 120cqw;
+  aspect-ratio: 1;
+  translate: -50% 38%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 200 90 / 0.6),
+    rgb(255 200 90 / 0.18) 55%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+.tcg__back[data-lights="1"] .tcg__back-glow {
+  opacity: 0.4;
+}
+.tcg__back[data-lights="2"] .tcg__back-glow {
+  opacity: 0.7;
+}
+.tcg__back[data-lights="3"] .tcg__back-glow {
+  opacity: 1;
+}
+.tcg__back-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6.4cqw;
+  text-align: center;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 3cqw;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(246 242 234 / 0.85);
+}
+.tcg__back-ribbon {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  bottom: 6.5cqw;
+  padding: 1.4cqw 7cqw 2.2cqw;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 7.6cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff6e8;
+  background-color: var(--color-ink-red);
+  background-image: var(--tex-grain);
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+}
+
+/* ═════════════════════════ Holo des habitants ═════════════════════════
+ * Seules les cartes des habitants brillent (ce n'est pas une question de
+ * chance : chaque booster finit par la sienne). Chaque feuille est un
+ * dégradé décalé par la position du pointeur (--mx, --my), d'intensité
+ * --hyp. Une carte mise en avant (data-shine) fait balayer le reflet toute
+ * seule.
+ */
+
+.tcg {
+  --foil-rainbow: repeating-linear-gradient(
+    115deg,
+    #ff8484 0%,
+    #ffd170 6%,
+    #9ff3a6 12%,
+    #74d8ff 18%,
+    #b5a2ff 24%,
+    #ff96d4 30%,
+    #ff8484 36%
+  );
+  --foil-sheen: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgb(255 255 255 / 0.5) 46%,
+    rgb(255 255 255 / 0.75) 50%,
+    rgb(255 255 255 / 0.5) 54%,
+    transparent 68%
+  );
+  --glitter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='7' cy='11' r='1.1'/%3E%3Ccircle cx='33' cy='5' r='.7'/%3E%3Ccircle cx='58' cy='17' r='1.3'/%3E%3Ccircle cx='71' cy='44' r='.8'/%3E%3Ccircle cx='46' cy='38' r='1'/%3E%3Ccircle cx='18' cy='52' r='1.4'/%3E%3Ccircle cx='63' cy='70' r='1'/%3E%3Ccircle cx='29' cy='74' r='.7'/%3E%3Ccircle cx='5' cy='33' r='.6'/%3E%3Ccircle cx='40' cy='60' r='.6'/%3E%3Cpath d='M24 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3Cpath d='M66 30l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'/%3E%3Cpath d='M52 54l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.tcg__foil,
+.cardf__holo,
+.tcg__sparkle {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.tcg__foil {
+  z-index: 0;
+}
+.cardf__holo {
+  z-index: 1;
+}
+.tcg__sparkle {
+  z-index: 3;
+}
+
+/* Le cadre rouge : léger arc-en-ciel et reflet blanc qui balaie */
+.tcg[data-finish="legend"] .tcg__foil {
+  display: block;
+}
+.tcg__foil::before,
+.tcg__foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.tcg__foil::before {
+  background-image: var(--foil-rainbow);
+  background-size: 400% 400%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color;
+  opacity: calc(0.17 + var(--hyp) * 0.26);
+}
+.tcg__foil::after {
+  background-image: var(--foil-sheen);
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: overlay;
+  opacity: calc(0.25 + var(--hyp) * 0.75);
+}
+
+/* L'illustration : ondes gravées autour du reflet, arc-en-ciel, reflet */
+.tcg[data-finish="legend"] .cardf__holo {
+  display: block;
+  background-image:
+    repeating-radial-gradient(
+      circle at var(--mx) var(--my),
+      rgb(255 255 255 / 0.16) 0 0.35cqw,
+      transparent 0.35cqw 2cqw
+    ),
+    var(--foil-sheen), var(--foil-rainbow);
+  background-size:
+    auto,
+    260% 260%,
+    350% 350%;
+  background-position:
+    0 0,
+    var(--mx) var(--my),
+    var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.12 + var(--hyp) * 0.28);
+}
+/* Sur une photo, le holo reste plus discret */
+.legend:has(.legend__photo) .cardf__holo {
+  opacity: calc((0.12 + var(--hyp) * 0.28) * 0.6);
+}
+
+/* Paillettes colorées qui s'allument autour du reflet */
+.tcg[data-finish="legend"] .tcg__sparkle {
+  display: block;
+  background-image: var(--foil-rainbow);
+  background-size: 300% 300%;
+  background-position: var(--mx) var(--my);
+  mask:
+    var(--glitter) 0 0 / 12cqw 12cqw,
+    radial-gradient(
+      circle at var(--mx) var(--my),
+      #000 0%,
+      rgb(0 0 0 / 0.65) 35%,
+      rgb(0 0 0 / 0.25) 80%
+    );
+  mask-composite: intersect;
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.45 + var(--hyp) * 0.55);
+}
+.tcg[data-finish="legend"] .tcg__light {
+  mix-blend-mode: overlay;
+}
+
+/* Carte mise en avant : le reflet balaie la carte tout seul */
+@keyframes foil-drift {
+  0%,
+  100% {
+    --mx: 14%;
+    --my: 18%;
+    --hyp: 0.35;
+  }
+  50% {
+    --mx: 86%;
+    --my: 82%;
+    --hyp: 0.7;
+  }
+}
+.tcg[data-shine]:not([data-active]) {
+  animation: foil-drift 6.5s ease-in-out infinite;
+}
+
+/* ═════════════════════════ Légendes : « full art » ═════════════════════════
+ * Comme les illustrations rares des cartes Pokémon : la scène couvre toute
+ * la carte dans un mince cadre rouge, le nom flotte en haut, le texte passe
+ * sur un dégradé en bas. Les plans de la scène se décalent avec le reflet
+ * (--mx, --my) : plus un plan est proche, plus il bouge (--d).
+ */
+
+.legend {
+  position: absolute;
+  inset: 2.6cqw;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 3.2cqw;
+  background: #1b2240;
+  box-shadow:
+    inset 0 0 0 0.35cqw rgb(255 240 220 / 0.5),
+    0 0.6cqw 1.2cqw rgb(40 5 5 / 0.35);
+}
+.legend__layer,
+.legend__photo {
+  position: absolute;
+  left: -5%;
+  top: -5%;
+  width: 110%;
+  height: 110%;
+}
+.legend__layer,
+.legend__house,
+.legend__hero {
+  translate: calc((50% - var(--mx)) * var(--d) * 2)
+    calc((50% - var(--my)) * var(--d) * 1.4);
+}
+.legend__glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 32%;
+  height: 46%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 200 90 / 0.42),
+    rgb(255 200 90 / 0.1) 60%,
+    transparent
+  );
+}
+.legend__house {
+  position: absolute;
+  right: 7%;
+  bottom: 43%;
+  height: 30%;
+}
+.legend__house svg {
+  display: block;
+  width: auto;
+  height: 100%;
+  overflow: visible;
+}
+.legend__hero {
+  position: absolute;
+  left: calc(35% - 16cqw);
+  bottom: 37.5%;
+  font-size: 32cqw;
+  line-height: 1;
+  filter: drop-shadow(0 1.8cqw 1.2cqw rgb(10 10 30 / 0.4));
+}
+
+.legend__head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 5cqw 4cqw 8cqw;
+  background: linear-gradient(180deg, rgb(15 18 34 / 0.55), transparent);
+}
+.legend__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12.5cqw;
+  line-height: 0.9;
+  color: #fff6e8;
+  text-shadow:
+    0 0.5cqw 0 #8a271e,
+    0 1cqw 1.6cqw rgb(0 0 0 / 0.5);
+}
+.legend__name[data-long] {
+  font-size: 9cqw;
+}
+.legend__emblem {
+  flex: none;
+  width: 9cqw;
+  margin-top: 0.6cqw;
+  color: #fff6e8;
+  filter: drop-shadow(0 0.4cqw 0.4cqw rgb(0 0 0 / 0.5));
+}
+
+.legend__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  padding: 10cqw 4cqw 3cqw;
+  color: var(--color-snow);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(18 22 40 / 0.78) 20%,
+    rgb(18 22 40 / 0.93) 50%
+  );
+}
+.legend__ability {
+  font-weight: 700;
+  font-size: 3.7cqw;
+  line-height: 1.1;
+}
+.legend__ability::before {
+  content: "";
+  display: inline-block;
+  width: 2.5cqw;
+  height: 2.8cqw;
+  margin-right: 1.2cqw;
+  translate: 0 0.25cqw;
+  background: var(--color-lamp);
+  clip-path: polygon(
+    50% 0,
+    78% 42%,
+    66% 42%,
+    100% 86%,
+    56% 86%,
+    56% 100%,
+    44% 100%,
+    44% 86%,
+    0 86%,
+    34% 42%,
+    22% 42%
+  );
+}
+.legend__ability-text {
+  margin-top: 0.4cqw;
+  font-size: 3.1cqw;
+  line-height: 1.22;
+  color: var(--color-snow-dim);
+}
+.legend__stats {
+  display: grid;
+  gap: 0.3cqw;
+  font-size: 3cqw;
+}
+.legend__stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+}
+.legend__stats i {
+  flex: 1;
+  border-bottom: 0.4cqw dotted rgb(255 255 255 / 0.3);
+  translate: 0 -0.6cqw;
+}
+.legend__stats b {
+  color: var(--color-lamp);
+  font-variant-numeric: tabular-nums;
+}
+.legend__flavor {
+  padding-top: 1.1cqw;
+  border-top: 0.25cqw dashed rgb(255 255 255 / 0.22);
+  font-family: var(--font-hand);
+  font-size: 3.6cqw;
+  line-height: 1.14;
+  color: var(--color-lamp-soft);
+  text-wrap: balance;
+}
+/* Ce qui précède le pied (la blague, sinon les stats ou le pouvoir) laisse
+   la place à la couronne du coin. */
+.legend__panel > :nth-last-child(2) {
+  padding-right: 10cqw;
+}
+.legend__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding-right: 10cqw;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 2.2cqw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-snow-faint);
+}
