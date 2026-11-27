@@ -302,8 +302,319 @@
       ]
     },
     {
-      "id": "legende-lea",
+      "id": "for-two-spoon",
       "number": 13,
+      "name": "\"For two spoon\"",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ANECDOTE",
+      "image": "/cards/for-two-spoon-776e732b.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 50,
+        "zoom": 0.5,
+        "ratio": 0.768
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "DESTRUCTION DE L'ANGLAIS",
+        "text": "Axoulle prend la parole, elle prononce \"for two spoon\" : la reine d'angleterre se retourne dans sa tombe."
+      },
+      "stats": [
+        {
+          "label": "NIVEAU",
+          "value": 20
+        },
+        {
+          "label": "MARRANT",
+          "value": 90
+        },
+        {
+          "label": "EFFICACITÉ À L'HYROX AMSTERDAM",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "mohamed-le-chat",
+      "number": 14,
+      "name": "Mohamed le chat",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "ANIMAL",
+      "image": "/cards/mohamed-le-chat-002c6678.webp",
+      "imageFocus": {
+        "x": 58,
+        "y": 41,
+        "zoom": 0.85,
+        "ratio": 0.555,
+        "fill": "#a09589"
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "SMILE LIFE",
+        "text": "Molly commence une partie de Smile life avec à chaque fois les deux mêmes cartes : Attentat et Oussama"
+      },
+      "stats": [
+        {
+          "label": "VIOLENCE SUR SMILE LIFE",
+          "value": 95
+        }
+      ]
+    },
+    {
+      "id": "bromance",
+      "number": 15,
+      "name": "Bromance",
+      "kind": "card",
+      "scene": "givre",
+      "category": "PERSONNAGES",
+      "image": "/cards/bromance-a2fe5769.webp",
+      "imageFocus": {
+        "x": 44,
+        "y": 18
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "BROMANCE MODE",
+        "text": "Marco et Cyril activent le mode bromance, à deux, ils deviennent dix fois plus forts."
+      },
+      "stats": [
+        {
+          "label": "PUISSANCE",
+          "value": 98
+        },
+        {
+          "label": "EFFICACITÉ SUR LEAGUE OF LEGENDS",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "le-fou-du-mini-golf",
+      "number": 16,
+      "name": "Le fou du mini-golf",
+      "kind": "card",
+      "scene": "foret",
+      "category": "PERSONNAGE",
+      "image": "/cards/le-fou-du-mini-golf-65be79e8.webp",
+      "imageFocus": {
+        "x": 43,
+        "y": 16,
+        "zoom": 0.75,
+        "ratio": 0.786,
+        "fill": "#626845"
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "ACE",
+        "text": "Marco dégaine son club de golf, il rentre sa balle dans tous les trous, du premier coup. Il tape ceux qui l'accusent de triche..."
+      },
+      "stats": [
+        {
+          "label": "NIVEAU AU MINI GOLF",
+          "value": 49
+        },
+        {
+          "label": "RESISTANT À LA PLUIE (EVG)",
+          "value": 95
+        }
+      ]
+    },
+    {
+      "id": "star-des-stickers",
+      "number": 17,
+      "name": "Star des stickers",
+      "kind": "card",
+      "scene": "givre",
+      "category": "PERSONNAGE",
+      "emoji": "🎁",
+      "power": {
+        "name": "APPARITION",
+        "text": "Le sticker apparaît dans n'importe quelle conversation pour n'importe quelle question... Livio est une star nationale sans même qu'il le sache."
+      },
+      "stats": [
+        {
+          "label": "EFFICACITÉ DU STICKER",
+          "value": 90
+        },
+        {
+          "label": "MIGNONNERIE",
+          "value": 99
+        }
+      ]
+    },
+    {
+      "id": "appareil-photo-defaillant-ou-pas",
+      "number": 18,
+      "name": "Appareil photo défaillant (ou pas)",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ANECDOTE",
+      "emoji": "🎁",
+      "power": {
+        "name": "PRISE DE VIDEO",
+        "text": "Louise donne le top départ et cadre parfaitement en vidéo, une course jusqu'à la mer... mais oublie de la démarrer."
+      },
+      "stats": [
+        {
+          "label": "DRÔLE",
+          "value": 95
+        },
+        {
+          "label": "RESPECT À SES ÉTUDES",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "ou-est-louise",
+      "number": 19,
+      "name": "Où est Louise ?",
+      "kind": "card",
+      "scene": "foret",
+      "category": "PERSONNAGE",
+      "emoji": "🎁",
+      "power": {
+        "name": "PUISSANCE MIFFY",
+        "text": "À Amsterdam, le groupe cherche Louise pendant 3 heures, on la retrouve au rayon Miffy. Cyril remplit le coffre de la voiture de peluches."
+      },
+      "stats": [
+        {
+          "label": "MIGNONERRIE DE LA PELUCHE",
+          "value": 91
+        },
+        {
+          "label": "PRODUCTIVITÉ DU VOYAGE",
+          "value": 12
+        }
+      ],
+      "flavor": "Finalement tout le monde repart avec une peluche..."
+    },
+    {
+      "id": "le-roi-du-mariage",
+      "number": 20,
+      "name": "Le roi du mariage",
+      "kind": "card",
+      "scene": "maison",
+      "category": "PERSONNAGE • MARIAGE",
+      "emoji": "🎁",
+      "power": {
+        "name": "JEEP LE TOMBEUR",
+        "text": "Quand Jeep joue, tout le monde tombe à ses pieds... même les soutiens-gorges..."
+      },
+      "stats": [
+        {
+          "label": "CHARISME",
+          "value": 90
+        },
+        {
+          "label": "RAPIDITÉ",
+          "value": 99
+        }
+      ]
+    },
+    {
+      "id": "les-bricoleurs",
+      "number": 21,
+      "name": "Les bricoleurs",
+      "kind": "card",
+      "scene": "foret",
+      "category": "ANECDOTE • EVJF",
+      "emoji": "🎁",
+      "power": {
+        "name": "CONSTRUCTION D'UN RADEAU",
+        "text": "L'équipe se met en marche, elle construit un radeau, le lance dans l'eau...il flotte. 3 marins s'élancent dans l'eau et remportent la course."
+      },
+      "stats": [
+        {
+          "label": "ROBUSTE",
+          "value": 65
+        },
+        {
+          "label": "FLOTTAISON",
+          "value": 80
+        },
+        {
+          "label": "MORT JOYEUSE",
+          "value": 5
+        }
+      ],
+      "flavor": "Malheureusement Marco décida de couler le navire..."
+    },
+    {
+      "id": "les-non-bricoleurs",
+      "number": 22,
+      "name": "Les non-bricoleurs",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ANECDOTE • EVJF",
+      "emoji": "🎁",
+      "power": {
+        "name": "CONSTRUCTION D'UN RADEAU",
+        "text": "L'équipe se met en marche, elle construit un radeau, le lance dans l'eau...il coule. 3 marins essaient de le réparer coûte que coûte mais l'état empire... ils abandonnent"
+      },
+      "stats": [
+        {
+          "label": "ROBUSTE",
+          "value": 0
+        },
+        {
+          "label": "FLOTAISON",
+          "value": 2
+        },
+        {
+          "label": "VIE JOYEUSE",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "marco-s-envoie-en-l-air",
+      "number": 23,
+      "name": "MARCO S'ENVOIE EN L'AIR",
+      "kind": "card",
+      "scene": "givre",
+      "category": "PERSONNAGE • EVG",
+      "image": "/cards/marco-s-envoie-en-l-air-28370733.webp",
+      "imageFocus": {
+        "x": 53,
+        "y": 12,
+        "zoom": 0.6,
+        "ratio": 0.606
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "SAUT DANS LE VIDE",
+        "text": "Contre toute attente (et toute envie), Marco déguisé en superman monte dans un avion et saute dans les airs"
+      }
+    },
+    {
+      "id": "les-copains-ou-pas",
+      "number": 24,
+      "name": "Les copains (ou pas)",
+      "kind": "card",
+      "scene": "boulangerie",
+      "category": "ANIMAL",
+      "emoji": "🎁",
+      "power": {
+        "name": "MITRAILETTE",
+        "text": "Loki et Molly démarrent une mitraillette de coup de pattes... à distance..."
+      },
+      "stats": [
+        {
+          "label": "MIGNONS (que le matin)",
+          "value": 20
+        },
+        {
+          "label": "BAGAAARE",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "id": "legende-lea",
+      "number": 25,
       "name": "Axoulle",
       "kind": "person",
       "category": "Légende du réveillon",
@@ -332,7 +643,7 @@
     },
     {
       "id": "legende-tom",
-      "number": 14,
+      "number": 26,
       "name": "Marco",
       "kind": "person",
       "image": "/cards/marco-4aec4cdb.webp",
@@ -360,7 +671,7 @@
     },
     {
       "id": "legende-ines",
-      "number": 15,
+      "number": 27,
       "name": "Aurélie",
       "kind": "person",
       "image": "/cards/aurelie-55ac75f7.webp",
@@ -370,8 +681,8 @@
       },
       "emoji": "🦊",
       "power": {
-        "name": "ATTAQUE DE PINCEAUX",
-        "text": "???"
+        "name": "PAS CONTENT ? COUP DE PINCEAU",
+        "text": "??"
       },
       "stats": [
         {
@@ -383,12 +694,12 @@
           "value": 90
         }
       ],
-      "flavor": "LA PATRONNE DE CREA LATTE",
+      "flavor": "AKA LA PATRONNE DE CREA LATTE",
       "participantId": "aurelie"
     },
     {
       "id": "legende-hugo",
-      "number": 16,
+      "number": 28,
       "name": "Rems",
       "kind": "person",
       "emoji": "💃",
@@ -411,7 +722,7 @@
     },
     {
       "id": "legende-max",
-      "number": 17,
+      "number": 29,
       "name": "Cyril",
       "kind": "person",
       "emoji": "🍪",
@@ -434,7 +745,7 @@
     },
     {
       "id": "legende-zoe",
-      "number": 18,
+      "number": 30,
       "name": "Mattei",
       "kind": "person",
       "image": "/cards/mattei-9b3ac1d4.webp",
@@ -461,7 +772,7 @@
     },
     {
       "id": "louise",
-      "number": 19,
+      "number": 31,
       "name": "Louise",
       "kind": "person",
       "emoji": "🎁",
