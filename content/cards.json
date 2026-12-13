@@ -39,7 +39,10 @@
       "image": "/cards/mission-portugal-f5623bb0.webp",
       "imageFocus": {
         "x": 51,
-        "y": 14
+        "y": 50,
+        "zoom": 0.45,
+        "ratio": 0.562,
+        "fill": "#9f8c78"
       },
       "emoji": "🎁",
       "power": {
@@ -68,7 +71,25 @@
       "kind": "card",
       "scene": "foret",
       "category": "SPORT",
-      "emoji": "🎁"
+      "emoji": "🎁",
+      "power": {
+        "name": "ENCOURAGEMENT",
+        "text": "Axelle et Aurélie amènent leurs plus grands fans, après des encouragements en folie, elles enchaînent 100 wall ball en 30 secondes"
+      },
+      "stats": [
+        {
+          "label": "Force",
+          "value": 88
+        },
+        {
+          "label": "Pop corn",
+          "value": 83
+        },
+        {
+          "label": "Space cake",
+          "value": 50
+        }
+      ]
     },
     {
       "id": "cyril-en-y",
@@ -77,10 +98,13 @@
       "kind": "card",
       "scene": "givre",
       "category": "ANECDOTE",
-      "image": "/cards/carte-09a5f326.webp",
+      "image": "/cards/cyril-en-y-fd9d3adb.webp",
       "imageFocus": {
-        "x": 50,
-        "y": 50
+        "x": 70,
+        "y": 12,
+        "zoom": 0.9,
+        "ratio": 1.36,
+        "fill": "#fefeff"
       },
       "emoji": "🎁",
       "power": {
@@ -135,7 +159,7 @@
       "number": 6,
       "name": "Cyril le gourmand",
       "kind": "card",
-      "scene": "maison",
+      "scene": "boulangerie",
       "category": "ANECDOTE",
       "image": "/cards/carte-48b272cb.webp",
       "imageFocus": {
@@ -197,11 +221,33 @@
       "kind": "card",
       "scene": "boulangerie",
       "category": "ANIMAL",
+      "image": "/cards/nala-11fcff46.webp",
+      "imageFocus": {
+        "x": 31,
+        "y": 40,
+        "zoom": 0.9,
+        "ratio": 0.449,
+        "fill": "#131111"
+      },
       "emoji": "🎁",
       "power": {
         "name": "ACTIVATION TWINS",
         "text": "Nala se dédouble, sa jumelle s'appelle Molly"
-      }
+      },
+      "stats": [
+        {
+          "label": "Pot de colle",
+          "value": 100
+        },
+        {
+          "label": "Fofolle",
+          "value": 82
+        },
+        {
+          "label": "Accroc aux plantes",
+          "value": 95
+        }
+      ]
     },
     {
       "id": "loki",
@@ -272,10 +318,20 @@
       "category": "personnage",
       "image": "/cards/darko-b9cc57ab.webp",
       "imageFocus": {
-        "x": 25,
+        "x": 24,
         "y": 30
       },
-      "emoji": "🎁"
+      "emoji": "🎁",
+      "power": {
+        "name": "TRANSFORMATION",
+        "text": "Marco devient Darko, il détruit tout sur son passage et n'en laisse pas une miette"
+      },
+      "stats": [
+        {
+          "label": "BAGAARRE",
+          "value": 88
+        }
+      ]
     },
     {
       "id": "les-maries",
@@ -428,6 +484,14 @@
       "kind": "card",
       "scene": "givre",
       "category": "PERSONNAGE",
+      "image": "/cards/star-des-stickers-fcade35f.webp",
+      "imageFocus": {
+        "x": 61,
+        "y": 7,
+        "zoom": 0.6,
+        "ratio": 0.686,
+        "fill": "#f6f3f2"
+      },
       "emoji": "🎁",
       "power": {
         "name": "APPARITION",
@@ -521,6 +585,14 @@
       "kind": "card",
       "scene": "foret",
       "category": "ANECDOTE • EVJF",
+      "image": "/cards/les-bricoleurs-51460bd2.webp",
+      "imageFocus": {
+        "x": 46,
+        "y": 49,
+        "zoom": 1.15,
+        "ratio": 1.16,
+        "fill": "#575f50"
+      },
       "emoji": "🎁",
       "power": {
         "name": "CONSTRUCTION D'UN RADEAU",
@@ -549,6 +621,11 @@
       "kind": "card",
       "scene": "maison",
       "category": "ANECDOTE • EVJF",
+      "image": "/cards/les-non-bricoleurs-0489f19b.webp",
+      "imageFocus": {
+        "x": 50,
+        "y": 50
+      },
       "emoji": "🎁",
       "power": {
         "name": "CONSTRUCTION D'UN RADEAU",
@@ -572,7 +649,7 @@
     {
       "id": "marco-s-envoie-en-l-air",
       "number": 23,
-      "name": "MARCO S'ENVOIE EN L'AIR",
+      "name": "Marco s'envoie en l'air",
       "kind": "card",
       "scene": "givre",
       "category": "PERSONNAGE • EVG",
@@ -587,7 +664,21 @@
       "power": {
         "name": "SAUT DANS LE VIDE",
         "text": "Contre toute attente (et toute envie), Marco déguisé en superman monte dans un avion et saute dans les airs"
-      }
+      },
+      "stats": [
+        {
+          "label": "Surprise",
+          "value": 99
+        },
+        {
+          "label": "Kiffe",
+          "value": 45
+        },
+        {
+          "label": "Recommancera",
+          "value": 10
+        }
+      ]
     },
     {
       "id": "les-copains-ou-pas",
@@ -596,6 +687,11 @@
       "kind": "card",
       "scene": "boulangerie",
       "category": "ANIMAL",
+      "image": "/cards/les-copains-ou-pas-b130d78e.webp",
+      "imageFocus": {
+        "x": 13,
+        "y": 33
+      },
       "emoji": "🎁",
       "power": {
         "name": "MITRAILETTE",
@@ -613,11 +709,176 @@
       ]
     },
     {
-      "id": "legende-lea",
+      "id": "les-maries-post-mariage",
       "number": 25,
+      "name": "Les mariés post-mariage",
+      "kind": "card",
+      "scene": "maison",
+      "category": "PERSONNAGE",
+      "image": "/cards/les-maries-post-mariage-45eb6723.webp",
+      "imageFocus": {
+        "x": 44,
+        "y": 59,
+        "zoom": 0.9,
+        "ratio": 0.449,
+        "fill": "#756d63"
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "SIESTE",
+        "text": "Marco claque des doigts, tout le monde s'endort (sauf le conducteur...)"
+      },
+      "stats": [
+        {
+          "label": "FATIGUE",
+          "value": 90
+        },
+        {
+          "label": "CHARISME",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "carte",
+      "number": 26,
+      "name": "Petit enfant",
+      "kind": "card",
+      "scene": "maison",
+      "category": "PERSONNAGE",
+      "image": "/cards/carte-223c3dde.webp",
+      "imageFocus": {
+        "x": 84,
+        "y": 31,
+        "zoom": 0.8,
+        "ratio": 0.751,
+        "fill": "#9bb4d1"
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "DEVINE QUI C'EST ?",
+        "text": "Rapporte +3 points si la personne qui possède cette carte devine qui c'est"
+      },
+      "stats": [
+        {
+          "label": "Reconnaissable",
+          "value": 67
+        },
+        {
+          "label": "Content",
+          "value": 98
+        }
+      ]
+    },
+    {
+      "id": "marco-bande",
+      "number": 27,
+      "name": "Marco Bande",
+      "kind": "card",
+      "scene": "maison",
+      "category": "PERSONNAGE",
+      "emoji": "🎁",
+      "power": {
+        "name": "INVOCATION",
+        "text": "Louise invoque Marco Bande, aux côtés son copain Shybande, ils sont prêts à affronter n'importe quel obstacle"
+      },
+      "stats": [
+        {
+          "label": "Surnom douteux",
+          "value": 99
+        }
+      ]
+    },
+    {
+      "id": "shyril",
+      "number": 28,
+      "name": "Shyril",
+      "kind": "card",
+      "scene": "maison",
+      "category": "PERSONNAGE",
+      "image": "/cards/shyril-f06b4c32.webp",
+      "imageFocus": {
+        "x": 53,
+        "y": 52,
+        "zoom": 0.5,
+        "ratio": 0.461,
+        "fill": "#1e1828"
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "LÈVE LE DOIGT",
+        "text": "Shyril lève le doigt, une fois sur trois, Jeep l'autorise à parler"
+      },
+      "stats": [
+        {
+          "label": "Shy",
+          "value": 85
+        }
+      ],
+      "flavor": "Une fois sur trois, Shyril devient Shybande"
+    },
+    {
+      "id": "crea-lovers",
+      "number": 29,
+      "name": "Créa lovers",
+      "kind": "card",
+      "scene": "maison",
+      "category": "ACTIVITÉ",
+      "emoji": "🎁",
+      "power": {
+        "name": "RENDEZ-VOUS DES ARTISTES",
+        "text": "Un rendez-vous entre copains, des oeuvres, de la peinture, des fesses et des bandes"
+      },
+      "stats": [
+        {
+          "label": "ARTISTES",
+          "value": 60
+        },
+        {
+          "label": "SAFE PLACE",
+          "value": 95
+        }
+      ],
+      "flavor": "(À REFAIRE BIENTÔT)"
+    },
+    {
+      "id": "les-marathoniens",
+      "number": 30,
+      "name": "Les marathoniens",
+      "kind": "card",
+      "scene": "givre",
+      "category": "SPORT",
+      "image": "/cards/les-marathoniens-de7381e1.webp",
+      "imageFocus": {
+        "x": 53,
+        "y": 7
+      },
+      "emoji": "🎁",
+      "power": {
+        "name": "ENDURANCE MAX",
+        "text": "Malgré des douleurs, Marco et Rémy viennent à bout du marathon de Venise en 5h"
+      },
+      "stats": [
+        {
+          "label": "Prépa de Marco",
+          "value": 49
+        },
+        {
+          "label": "Souvenirs",
+          "value": 99
+        },
+        {
+          "label": "Fiers",
+          "value": 100
+        }
+      ],
+      "flavor": "Mention spéciale au pont qui a reçu des insultes"
+    },
+    {
+      "id": "legende-lea",
+      "number": 31,
       "name": "Axoulle",
       "kind": "person",
-      "category": "Légende du réveillon",
       "image": "/cards/axoulle-d85e0b7c.webp",
       "imageFocus": {
         "x": 4,
@@ -635,21 +896,24 @@
         },
         {
           "label": "Problèmes de digestion",
-          "value": 85
+          "value": 96
         }
       ],
-      "flavor": "Attention aux stickers.",
+      "flavor": "Attention aux stickers et à la conduite sur mario kart",
       "participantId": "axelle"
     },
     {
       "id": "legende-tom",
-      "number": 26,
+      "number": 32,
       "name": "Marco",
       "kind": "person",
-      "image": "/cards/marco-4aec4cdb.webp",
+      "image": "/cards/marco-4c0cbf54.webp",
       "imageFocus": {
-        "x": 60,
-        "y": 58
+        "x": 67,
+        "y": 52,
+        "zoom": 1.1,
+        "ratio": 0.674,
+        "fill": "#a29da3"
       },
       "emoji": "🌟",
       "power": {
@@ -671,7 +935,7 @@
     },
     {
       "id": "legende-ines",
-      "number": 27,
+      "number": 33,
       "name": "Aurélie",
       "kind": "person",
       "image": "/cards/aurelie-55ac75f7.webp",
@@ -699,7 +963,7 @@
     },
     {
       "id": "legende-hugo",
-      "number": 28,
+      "number": 34,
       "name": "Rems",
       "kind": "person",
       "emoji": "💃",
@@ -722,7 +986,7 @@
     },
     {
       "id": "legende-max",
-      "number": 29,
+      "number": 35,
       "name": "Cyril",
       "kind": "person",
       "emoji": "🍪",
@@ -745,7 +1009,7 @@
     },
     {
       "id": "legende-zoe",
-      "number": 30,
+      "number": 36,
       "name": "Mattei",
       "kind": "person",
       "image": "/cards/mattei-9b3ac1d4.webp",
@@ -772,7 +1036,7 @@
     },
     {
       "id": "louise",
-      "number": 31,
+      "number": 37,
       "name": "Louise",
       "kind": "person",
       "emoji": "🎁",
@@ -790,7 +1054,7 @@
           "value": 50
         }
       ],
-      "flavor": "Vous pourriez ne pas être sur la vidéo",
+      "flavor": "A INVENTÉ LE CÉLÈBRE MARCO BANDE",
       "participantId": "louise"
     }
   ]
